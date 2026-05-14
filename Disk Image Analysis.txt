@@ -1,6 +1,62 @@
 Code 1: If not working check second code
 
 import pytsk3
+import pandas as pd
+from datetime import datetime
+
+# Disk image path
+image_file = "disk.dd"
+
+# Open disk image
+image = pytsk3.Img_Info(image_file)
+
+# Open filesystem
+fs = pytsk3.FS_Info(image)
+
+files = []
+
+print("\nFiles in Disk Image\n")
+
+# Read root directory
+directory = fs.open_dir(path="/")
+
+for file in directory:
+
+    if file.info.name.name:
+
+        name = file.info.name.name.decode()
+
+        # Skip . and ..
+        if name not in [".", ".."]:
+
+            size = file.info.meta.size
+
+            # Modification time
+            mtime = datetime.fromtimestamp(
+                file.info.meta.mtime
+            )
+
+            print("File Name :", name)
+            print("Size      :", size, "bytes")
+            print("Modified  :", mtime)
+            print("-" * 40)
+
+            # Store data
+            files.append({
+                "File Name": name,
+                "Size": size,
+                "Modified Time": mtime
+            })
+
+# Save to CSV
+df = pd.DataFrame(files)
+
+df.to_csv("disk_report.csv", index=False)
+
+print("\nReport saved as disk_report.csv")
+
+Second Code: Check this if first code is not working
+import pytsk3
 import csv
 import os
 from datetime import datetime
@@ -64,53 +120,3 @@ if __name__ == "__main__":
     image = input("Enter path to .dd file: ")
     output = "disk_analysis.csv"
     analyze_disk(image, output)
-
-
-Second Code: Check this if first code is not working
-import os
-import pytsk3
-import pandas as pd
-from datetime import datetime
-
-DISK_PATH = "disk.img"
-
-def analyze_disk():
-
-    if not os.path.exists(DISK_PATH):
-        print("Disk image not found!")
-        return
-
-    img = pytsk3.Img_Info(DISK_PATH)
-    volume = pytsk3.Volume_Info(img)
-
-    fs = None
-
-    for part in volume:
-        if part.len > 0:
-            try:
-                fs = pytsk3.FS_Info(img, offset=part.start * 512)
-                break
-            except:
-                continue
-
-    files = []
-
-    for entry in fs.open_dir("/"):
-
-        if entry.info.meta:
-
-            name = entry.info.name.name.decode(errors="ignore")
-
-            files.append({
-                "File": name,
-                "Size": entry.info.meta.size,
-                "Modified": datetime.fromtimestamp(entry.info.meta.mtime)
-            })
-
-    df = pd.DataFrame(files)
-
-    print(df.head())
-
-    df.to_csv("disk_report.csv", index=False)
-
-analyze_disk()

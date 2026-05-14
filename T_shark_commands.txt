@@ -1,0 +1,90 @@
+Tshark  
+Scenario: 
+A 24-hour network traffic capture has been obtained following detection of anomalous outbound communication 
+from an internal host. Perform a detailed packet-level forensic investigation to identify attack patterns, suspicious 
+behavior, and possible data exfiltration. 
+Tasks: 
+Tasks: 
+1. Generate protocol hierarchy statistics for the PCAP file. 
+Write: Top 3 protocols based on packet count and state whether most traffic is encrypted (Yes/No with 
+reason).  
+2. Identify the most active internal IP address. 
+Write: Internal IP with highest packet count and list the top external IPs it communicates with.  
+3. Analyze DNS traffic from the PCAP file. 
+Write: Top 5 most frequently queried domain names and identify any domain that appears repeatedly.  
+4. Analyze TLS (encrypted) traffic. 
+Write: Top destination IP addresses and mention whether repeated communication occurs with the 
+same IPs (Yes/No with observation).  
+5. Identify the attack activity from packet-level analysis. 
+Write:  
+o Suspected attacker IP address  
+o Whether file transfer occurred (Yes/No)  
+o Method used (e.g., HTTP POST)  
+o Relevant command output as evidence
+
+
+Problem 1: Tshark — Answer Sheet 
+1. Protocol Hierarchy 
+Command: 
+tshark -r breach.pcap -q -z io,phs 
+Expected Output (write): 
+ TCP – 119636 packets  
+ UDP – 17577 packets  
+ ARP – 16610 packets  
+ TLS – 39897 packets  
+Most traffic is encrypted (Yes) due to high TLS traffic. 
+
+2. Most Active Internal IP 
+Command: 
+tshark -r breach.pcap -T fields -e ip.src | sort | uniq -c | sort -nr | head 
+tshark -r breach.pcap -T fields -e ip.dst | sort | uniq -c | sort -nr | head 
+Expected Output (write): 
+ Internal IP: 192.168.0.54 (highest packets)  
+Top External IPs: 
+ 64.233.161.108  
+ 174.129.98.57  
+ 54.144.213.95  
+ 217.72.201.130  
+ 216.58.209.101 
+
+
+
+3. DNS Analysis 
+Command: 
+tshark -r breach.pcap -Y "dns" -T fields -e dns.qry.name | sort | uniq -c | sort -nr | head 
+Expected Output (write): 
+ mycompany.com – highest queries  
+ safebrowsing-cache.google.com  
+ pop.gmx.com  
+ safebrowsing.google.com  
+ www.google.com  
+Repeated domains observed → Yes
+
+
+4. TLS Analysis 
+Command: 
+tshark -r breach.pcap -Y "tls" -T fields -e ip.dst | sort | uniq -c | sort -nr | head 
+Expected Output (write): 
+ 192.168.0.54 – 17074  
+ 64.233.161.108 – 5043  
+ 192.168.0.53 – 3371  
+ 192.168.0.51 – 1419  
+ 217.72.201.130 – 1344 
+Repeated communication → Yes
+
+
+
+
+5. Attack Identification 
+Command: 
+tshark -r breach.pcap -Y "http" 
+tshark -r breach.pcap -Y "http.request.method == \"POST\"" -T fields -e ip.src -e ip.dst -e http.request.uri 
+Expected Output (write): 
+ Suspected attacker IP: 192.168.0.54  
+ File transfer: Yes  
+ Method: HTTP POST  
+
+Evidence: 
+ POST /fwlink/?LinkID=109572  
+ Multiple POST /upnp/control2 requests  
+ GET request for chrome_updater.exe 

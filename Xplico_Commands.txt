@@ -1,0 +1,73 @@
+Xplico  
+Advanced Application-Level Reconstruction and Correlation 
+Scenario: 
+The PCAP file is analyzed using a network forensic analysis tool to reconstruct application-layer data. The 
+objective is to validate and extend packet-level findings by examining reconstructed sessions and extracted 
+content. 
+Tasks: 
+1. Start Xplico from Ubuntu and access the web interface. 
+Write: Command used to start Xplico and the URL used to access it.  
+2. Upload the PCAP file in Xplico, create a case and session, and process the capture. 
+Write: List all reconstructed data types observed (e.g., HTTP, DNS, images, email, FTP).  
+3. Navigate to the HTTP section and analyze the sessions. 
+Write: Total number of HTTP sessions and whether upload/download activity is present (Yes/No with 
+brief reason).  
+4. Locate and extract the file fr.jpg from the HTTP section. 
+Write: File name, source IP address, destination IP address, and method of transfer (GET or POST).  
+5. Analyze the HTTP session to understand how the attacker interacted with the server. 
+Write: Type of request used (GET/POST) and sequence of activity in brief.  
+6. Based on your analysis, conclude the investigation. 
+Write:  
+o Attacker IP address  
+o What action was performed  
+o How the file was transferred  
+o How Xplico confirms the attack (correlation with packet-level findings)
+
+
+
+Problem 2: Xplico — Answer Sheet 
+1. Start Xplico 
+Command: 
+sudo service xplico start 
+Expected Output (write): 
+ URL: http://localhost:9876 
+
+
+2. Upload and Process PCAP 
+Expected Output (write): 
+Reconstructed data: 
+ HTTP  
+ DNS  
+ Images  
+ Email (POP)  
+ FTP 
+
+
+
+3. HTTP Analysis 
+Expected Output (write): 
+ HTTP sessions present  
+ Upload/download activity → Yes 
+
+
+4. File Extraction 
+Expected Output (write): 
+ File: fr.jpg  
+ Source IP: 192.168.0.54  
+ Destination IP: Web server  
+ Method: HTTP POST  
+
+
+5. Session Analysis 
+Expected Output (write): 
+ Request type: POST  
+ Repeated POST requests observed  
+ Sequence: client → server → response  
+
+
+
+6. Final Conclusion 
+Expected Output (write): 
+ Attacker IP: 192.168.0.54  
+ Action: File transfer  
+ Method: HTTP POST 

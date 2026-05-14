@@ -71,32 +71,46 @@ import os
 import pytsk3
 import pandas as pd
 from datetime import datetime
-DISK_PATH = r&quot;disk.img&quot;
-def analyze_disk():
-    if not os.path.exists(DISK_PATH):
-        print(&quot;Disk image not found!&quot;)
-        return None
-    img = pytsk3.Img_Info(DISK_PATH)
-    volume = pytsk3.Volume_Info(img)
-    fs = None
-    for part in volume:
-        if part.len &gt; 0:
-            try:
-                fs = pytsk3.FS_Info(img, offset=part.start * 512)
-                break
-            except:
-                continue
-    files = []
-    for entry in fs.open_dir(&quot;/&quot;):
-        if entry.info.meta:
-            name = entry.info.name.name.decode(errors=&quot;ignore&quot;)
-            files.append({
-                &quot;File&quot;: name,
-                &quot;Size&quot;: entry.info.meta.size,
-                &quot;Modified&quot;: datetime.fromtimestamp(entry.info.meta.mtime)
 
-            })
-    df = pd.DataFrame(files)
-    print(df.head())
-    df.to_csv(&quot;disk_report.csv&quot;, index=False)
+DISK_PATH = "disk.img"
+
+def analyze_disk():
+
+    if not os.path.exists(DISK_PATH):
+        print("Disk image not found!")
+        return
+
+    img = pytsk3.Img_Info(DISK_PATH)
+    volume = pytsk3.Volume_Info(img)
+
+    fs = None
+
+    for part in volume:
+        if part.len > 0:
+            try:
+                fs = pytsk3.FS_Info(img, offset=part.start * 512)
+                break
+            except:
+                continue
+
+    files = []
+
+    for entry in fs.open_dir("/"):
+
+        if entry.info.meta:
+
+            name = entry.info.name.name.decode(errors="ignore")
+
+            files.append({
+                "File": name,
+                "Size": entry.info.meta.size,
+                "Modified": datetime.fromtimestamp(entry.info.meta.mtime)
+            })
+
+    df = pd.DataFrame(files)
+
+    print(df.head())
+
+    df.to_csv("disk_report.csv", index=False)
+
 analyze_disk()

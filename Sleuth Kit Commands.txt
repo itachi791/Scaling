@@ -1,0 +1,25 @@
+Q: Find file system type, volume name, and cluster size
+Ans: fsstat -o 65664 JimmyWilson.dd
+
+List any five important directories
+Ans: fls -o 65664 JimmyWilson.dd
+
+Locate user files Find any three document/media files using grep filter.
+Ans: fls -r -o 65664 JimmyWilson.dd | grep -Ei "pdf|doc|txt|jpg"
+
+
+Examine metadata
+Q:Use istat on one file (e.g., inode 4391). What are timestamps and size?
+Ans: istat -o 65664 JimmyWilson.dd 4391
+
+
+Recover deleted file (inode 4391)
+Q: Recover and display deleted text file.
+Ans: icat -o 65664 JimmyWilson.dd 4391 > recovered_notes.txt
+cat recovered_notes.txt
+
+
+Recover suspicious encoded file (inode 4393)
+Q: Recover encoded file and display contents.
+Ans: icat -o 65664 JimmyWilson.dd 4393 > encoded_file.txt
+cat encoded_file.txt

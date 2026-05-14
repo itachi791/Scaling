@@ -1,0 +1,27 @@
+import winreg
+
+def get_usb_history():
+    path = r"SYSTEM\CurrentControlSet\Enum\USB"
+    
+    try:
+        reg = winreg.ConnectRegistry(None, winreg.HKEY_LOCAL_MACHINE)
+        key = winreg.OpenKey(reg, path)
+
+        print("USB Connection History:\n")
+
+        i = 0
+        while True:
+            try:
+                device_name = winreg.EnumKey(key, i)
+                print(f"{i+1}. {device_name}")
+                i += 1
+            except OSError:
+                break
+
+        winreg.CloseKey(key)
+
+    except Exception as e:
+        print("Error:", e)
+
+# Run the program
+get_usb_history()

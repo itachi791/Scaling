@@ -1,0 +1,23 @@
+import os
+import pylnk3
+
+path = os.path.expandvars(r"%APPDATA%\Microsoft\Windows\Recent")
+#or
+path = os.path.expandvars(r"your_own_LNK_file_path")
+
+for file in os.listdir(path):
+    if file.endswith(".lnk"):
+        full = os.path.join(path, file)
+
+        try:
+            lnk = pylnk3.parse(full)
+
+            print("Shortcut:", file)
+            print("Target:", lnk.path)
+            print("Created:", lnk.creation_time)
+            print("Accessed:", lnk.access_time)
+            print("Modified:", lnk.modification_time)
+            print("-" * 40)
+
+        except Exception:
+            pass

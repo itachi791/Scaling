@@ -1,0 +1,28 @@
+import sqlite3
+import shutil
+import os
+
+chrome = os.path.expandvars(
+    r"%LOCALAPPDATA%\Google\Chrome\User Data\Default\History"
+)
+
+if os.path.exists(chrome):
+
+    shutil.copy2(chrome, "temp.db")
+
+    conn = sqlite3.connect("temp.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT url FROM urls
+        WHERE url LIKE '%mail%'
+    """)
+
+    for row in cursor.fetchall():
+        print(row[0])
+
+    conn.close()
+    os.remove("temp.db")
+
+else:
+    print("Chrome history not found")

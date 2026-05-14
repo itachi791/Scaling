@@ -1,0 +1,31 @@
+import winreg
+
+def registry_startup():
+
+    print("\n--- Startup Programs ---\n")
+
+    try:
+        key = winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Run"
+        )
+
+        i = 0
+
+        while True:
+            try:
+                name, value, _ = winreg.EnumValue(key, i)
+                print(name, "->", value)
+                i += 1
+
+            except OSError:
+                break
+
+        winreg.CloseKey(key)
+
+    except FileNotFoundError:
+        print("Registry key not found.")
+    except PermissionError:
+        print("Permission denied.")
+
+registry_startup()

@@ -1,0 +1,40 @@
+import os
+import zipfile
+from collections import Counter
+from math import log2
+from pathlib import Path
+from datetime import datetime
+
+
+def entropy(file_path):
+    data = Path(file_path).read_bytes()
+
+    counts = Counter(data)
+    size = len(data)
+
+    return -sum((c / size) * log2(c / size)
+                for c in counts.values())
+
+
+path = Path(input("Enter file/folder path: "))
+zip_name = "data.zip"
+
+with zipfile.ZipFile(zip_name, "w", compression=zipfile.ZIP_DEFLATED) as z:
+
+    if path.is_file():
+        z.write(path, arcname=path.name)
+
+    else:
+        for file in path.rglob("*"):
+            if file.is_file():
+                z.write(file, arcname=file.relative_to(path))
+
+    for info in z.infolist():
+        print(
+            info.filename,
+            info.file_size,
+            info.compress_size,
+            datetime(*info.date_time)
+        )
+
+print("Entropy:", entropy(zip_name))

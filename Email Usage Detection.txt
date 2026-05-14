@@ -1,0 +1,33 @@
+import sqlite3
+import shutil
+import os
+
+chrome = os.path.expandvars(
+    r"%LOCALAPPDATA%\Google\Chrome\User Data\Default\History"
+)
+
+shutil.copy2(chrome, "temp.db")
+
+conn = sqlite3.connect("temp.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+    SELECT url FROM urls
+    WHERE url LIKE '%gmail%'
+       OR url LIKE '%mail.google.com%'
+       OR url LIKE '%outlook%'
+    LIMIT 20
+""")
+
+seen = set()
+
+for row in cursor.fetchall():
+    url = row[0]
+
+    # remove duplicates
+    if url not in seen:
+        print(url)
+        seen.add(url)
+
+conn.close()
+os.remove("temp.db")

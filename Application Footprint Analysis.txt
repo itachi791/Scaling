@@ -1,0 +1,25 @@
+import winreg
+
+def installed_apps():
+
+    path = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+    reg = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path)
+
+    i = 0
+    while True:
+        try:
+            sub = winreg.EnumKey(reg, i)
+            key = winreg.OpenKey(reg, sub)
+
+            try:
+                name = winreg.QueryValueEx(key, "DisplayName")[0]
+                print(name)
+            except:
+                pass
+
+            i += 1
+
+        except OSError:
+            break
+
+installed_apps()

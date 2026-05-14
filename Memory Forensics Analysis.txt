@@ -1,0 +1,55 @@
+import os
+
+# List of suspicious processes
+suspicious_list = ["nc.exe", "mimikatz.exe", "powershell.exe", "cmd.exe", "malware.exe", "pwn.exe"]
+
+def analyze_memory(dump_path):
+    if not os.path.exists(dump_path):
+        print(f"Error: Memory dump not found at {dump_path}")
+        return
+
+    print(f"Analyzing: {dump_path}\n")
+    
+    # Use vol command (Make sure vol.py or vol.exe is installed)
+    import subprocess
+    
+    # Try different common Volatility 3 commands
+    commands = [
+        ["vol", "-f", dump_path, "windows.pslist.PsList"],
+        ["vol.py", "-f", dump_path, "windows.pslist.PsList"],
+        ["python", "-m", "volatility3.cli", "-f", dump_path, "windows.pslist.PsList"]
+    ]
+    
+    output = None
+    for cmd in commands:
+        try:
+            print(f"Trying: {' '.join(cmd)}")
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if result.returncode == 0:
+                output = result.stdout
+                break
+            else:
+                print(f"Failed with error: {result.stderr[:200]}")
+        except FileNotFoundError:
+            print(f"Command not found: {cmd[0]}")
+        except Exception as e:
+            print(f"Error: {e}")
+    
+    if not output:
+        print("\nVolatility 3 not found or not working properly.")
+        print("Install with: pip install volatility3")
+        return
+    
+    # Parse and display results
+    print("\nRUNNING PROCESSES:\n")
+    for line in output.splitlines():
+        print(line)
+        
+        # Check for suspicious processes
+        for suspicious in suspicious_list:
+            if suspicious.lower() in line.lower():
+                print(f"  *** ALERT: SUSPICIOUS PROCESS: {suspicious} ***")
+
+if __name__ == "__main__":
+    path = input("Enter memory dump path: ")
+    analyze_memory(path)

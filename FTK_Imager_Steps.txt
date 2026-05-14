@@ -1,0 +1,85 @@
+🔍 1. Add Evidence Image (2020JimmyWilson.E01)
+Steps:
+Open FTK Imager
+Click:
+File → Add Evidence Item
+Select:
+Image File
+Browse and choose:
+2020JimmyWilson.E01
+Click Finish
+
+✔ Evidence will load in the left panel.
+
+💽 2. Identify File System & Partition Info
+Steps:
+Expand the evidence image in left panel
+Click on Disk / Partition
+Check:
+Number of partitions → shown under disk view
+Main partition name → usually “C:”
+File system type → shown in properties (NTFS/FAT32)
+Where to see details:
+
+Right-click partition → Properties
+
+📁 3. Browse User Directories
+Steps:
+
+Expand:
+
+Partition (C:)
+→ Users
+Open user folder (e.g., JimmyWilson)
+Common folders to list (any 5):
+Desktop
+Documents
+Downloads
+Pictures
+Videos
+AppData
+
+✔ Take any five visible folders.
+
+📄 4. Locate User Files (3 files)
+Steps:
+
+Go to:
+
+Users → JimmyWilson → Documents/Desktop/Downloads
+Look for:
+.doc / .docx
+.pdf
+.txt
+.jpg / .png
+Example answer:
+report.docx
+notes.txt
+image.jpg
+🕒 5. Examine Metadata (Timestamps)
+Steps:
+Click any file
+Bottom panel → shows file details
+Or right-click file → Properties
+Record:
+Created time
+Modified time
+Accessed time
+
+✔ Example format:
+
+Created: 10/04/2020 10:21 AM
+Modified: 10/04/2020 11:05 AM
+Accessed: 11/04/2020 09:10 AM
+🗑️ 6. Recover Deleted File (Recycle Bin)
+Steps:
+
+Go to:
+
+C:\$Recycle.Bin
+Open SID folder (like S-1-5-21-xxxx)
+Look for deleted files:
+$Rxxxx (data file)
+$Ixxxx (info file)
+Right-click file → Export File
+Save it to your system

@@ -1,0 +1,12 @@
+🧠 Memory Forensics (0zapftis.vmem)
+1. List all running processes (PID & PPID)
+python2 vol.py -f ../0zapftis.vmem --profile=WinXPSP3x86 pslist
+
+2. Detect hidden / inactive processes
+python2 vol.py -f ../0zapftis.vmem --profile=WinXPSP3x86 psscan
+
+3. Display processes in tree structure
+python2 vol.py -f ../0zapftis.vmem --profile=WinXPSP3x86 pstree
+
+4. List active and listening sockets
+python2 vol.py -f ../0zapftis.vmem --profile=WinXPSP3x86 sockets or netscan
